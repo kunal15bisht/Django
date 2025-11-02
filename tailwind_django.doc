@@ -23,14 +23,20 @@ INSTALLED_APPS = [
 •also name of theme, ips,npm path  
 TAILWIND_APP_NAME = "theme"
 INTERNAL_IPS = ['127.0.0.1']
-NPM_BIN_PATH = r"C:\Program Files\nodejs\npm.cmd"
+
+•python manage.py tailwind install
 
 •add browser reload middleware
 MIDDLEWARE = [
     'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
 
-•python manage.py tailwind install
+•NPM_BIN_PATH = r"C:\Program Files\nodejs\npm.cmd"
+
+
+step-3(New Terminal)
+•python manage.py tailwind start
+
 
 • how to use
 {% load static tailwind_tags %}
