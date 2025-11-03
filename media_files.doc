@@ -1,0 +1,20 @@
+#----------------Media-files------------------------#
+Step 1: Update settings.py
+•MEDIA_URL = '/media/'  # URL to access media files
+•MEDIA_ROOT = os.path.join(BASE_DIR, 'media')  # Directory to store uploaded media files
+
+
+Step 2: Update in Root urls.py(projects url)
+•from django.conf import settings
+•from django.conf.urls.static import static
+•urlpatterns = [
+    # ...existing code...
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+
+Step 3: Create Media Directory
+•file = models.FileField(upload_to='uploads/')  # Files will be uploaded to media/uploads/
+•file = models.ImageField(upload_to='uploads/')  # Files will be uploaded to media/uploads/
+
+•python manage.py makemigration app_name
