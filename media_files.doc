@@ -18,3 +18,4 @@ Step 3: Create Media Directory
 •file = models.ImageField(upload_to='uploads/')  # Files will be uploaded to media/uploads/
 
 •python manage.py makemigration app_name
+•python manage.py migrate
