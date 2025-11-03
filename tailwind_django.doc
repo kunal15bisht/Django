@@ -8,26 +8,34 @@ step-1(Terminal)
 step-2(Terminal)
 •pip install django-tailwind
 •pip install 'django-tailwind[reload]'
-•python manage.py tailwind init
-•tailwind app name:__name__
 
 
 step-3(setting.py)
 •add these app 
-INSTALLED_APPS = [
+•INSTALLED_APPS = [
     'tailwind',
+]
+
+•python manage.py tailwind init(Terminal)
+•tailwind app name:__name__(Terminal)
+
+•INSTALLED_APPS = [
     'theme',
+    ]
+
+•also name of theme, ips,npm path  
+•TAILWIND_APP_NAME = "theme"
+•INTERNAL_IPS = ['127.0.0.1']
+
+•python manage.py tailwind install(Terminal)
+
+•INSTALLED_APPS = [
     'django_browser_reload',
 ]
 
-•also name of theme, ips,npm path  
-TAILWIND_APP_NAME = "theme"
-INTERNAL_IPS = ['127.0.0.1']
-
-•python manage.py tailwind install
 
 •add browser reload middleware
-MIDDLEWARE = [
+•MIDDLEWARE = [
     'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
 
@@ -37,9 +45,16 @@ MIDDLEWARE = [
 step-3(New Terminal)
 •python manage.py tailwind start
 
+(project Ulrs)
+•add this to url(only in development not for production)
+•path("__reload__/", include(""django_browser_reload.urs)),
+
+(For production)
+•python manage.py tailwind build
+•python manage.py collectstatic --noinput
 
 • how to use
-{% load static tailwind_tags %}
-{% tailwind_css %}
+{% load static tailwind_tags %}(on the top of hmtl page)
+{% tailwind_css %}(in head)
 
 
